@@ -22,9 +22,9 @@ updates:
         update-types: [minor, patch]
     ignore:
       # @types/node follows the Node major: 26 at the root (devEngines.runtime), 24 in packages (engines.node).
-      # Raise it by hand together with that Node version.
+      # Raised by hand, together with that Node version: the group spans both directories and once applied
+      # the packages' 24.x at the root. scripts/types-node.test.ts fails when the two drift.
       - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
