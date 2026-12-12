@@ -317,7 +317,7 @@ Copy the example closest to what you're building, then rename it:
 - `packages/cli` for a command people run
 <!-- /example:cli -->
 
-Keep `"type": "module"`, the `exports` map, `"files": ["dist"]` and the `check:package` script: `pnpm check:packages` fails without them. Run `pnpm install` to link it. If other packages import it from source, add a `vitest.config.ts` alias and a root `tsconfig.json` path.
+Keep `"type": "module"`, the `exports` map, `"files": ["dist"]` and the `check:package` script with its `publint` and `@arethetypeswrong/cli` devDependencies: `pnpm check:packages` fails without them. Run `pnpm install` to link it. If other packages import it from source, add a `vitest.config.ts` alias and a root `tsconfig.json` path.
 
 ### Package Interdependencies
 

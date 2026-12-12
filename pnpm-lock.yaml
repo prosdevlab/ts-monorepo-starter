@@ -166,9 +166,6 @@ importers:
 
   .:
     devDependencies:
-      '@arethetypeswrong/cli':
-        specifier: 0.18.5
-        version: 0.18.5
       '@biomejs/biome':
         specifier: 2.6.10
         version: 2.6.10
@@ -205,9 +202,6 @@ importers:
       pkg-pr-new:
         specifier: 0.0.95
         version: 0.0.95
-      publint:
-        specifier: 0.3.25
-        version: 0.3.25
       turbo:
         specifier: 2.11.13
         version: 2.11.13
@@ -220,9 +214,15 @@ importers:
 
   packages/cli:
     devDependencies:
+      '@arethetypeswrong/cli':
+        specifier: 0.18.5
+        version: 0.18.5
       '@types/node':
         specifier: 24.19.4
         version: 24.19.4
+      publint:
+        specifier: 0.3.25
+        version: 0.3.25
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -233,18 +233,33 @@ importers:
         specifier: workspace:*
         version: link:../shared
     devDependencies:
+      '@arethetypeswrong/cli':
+        specifier: 0.18.5
+        version: 0.18.5
+      publint:
+        specifier: 0.3.25
+        version: 0.3.25
       typescript:
         specifier: 7.0.2
         version: 7.0.2
 
   packages/shared:
     devDependencies:
+      '@arethetypeswrong/cli':
+        specifier: 0.18.5
+        version: 0.18.5
+      publint:
+        specifier: 0.3.25
+        version: 0.3.25
       typescript:
         specifier: 7.0.2
         version: 7.0.2
 
   packages/web:
     devDependencies:
+      '@arethetypeswrong/cli':
+        specifier: 0.18.5
+        version: 0.18.5
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.65.2)
@@ -257,6 +272,9 @@ importers:
       '@size-limit/file':
         specifier: 14.3.0
         version: 14.3.0(size-limit@14.3.0)
+      publint:
+        specifier: 0.3.25
+        version: 0.3.25
       rollup:
         specifier: 4.69.3
         version: 4.69.3
