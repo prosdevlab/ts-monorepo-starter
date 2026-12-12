@@ -238,7 +238,8 @@ Every package keeps these, or `pnpm check:packages` fails or it publishes broken
 - `"engines": { "node": ">=24" }` for packages that run on Node, and `@types/node` 24.x if the package needs it
 - `"type": "module"` and an `exports` map whose `types` and `import` point into `dist/`
 - `"files": ["dist"]`: without it, `npm pack` follows `.gitignore` and ships no `dist/`
-- the `check:package` script (`publint --strict && attw --pack . --profile esm-only`)
+- the `check:package` script (`publint --strict && attw --pack . --profile esm-only`), with `publint` and
+  `@arethetypeswrong/cli` in its own `devDependencies`
 
 Then run `pnpm install` to link it, and add a `vitest.config.ts` alias and root `tsconfig.json` path if other packages import it from source.
 

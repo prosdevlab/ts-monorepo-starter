@@ -26,7 +26,6 @@
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "0.18.5",
     "@biomejs/biome": "2.6.10",
     "@changesets/cli": "3.1.0",
     "@changesets/parse": "1.1.0",
@@ -38,7 +37,6 @@
     "husky": "9.1.7",
     "knip": "6.51.0",
     "pkg-pr-new": "0.0.95",
-    "publint": "0.3.25",
     "turbo": "2.11.13",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
