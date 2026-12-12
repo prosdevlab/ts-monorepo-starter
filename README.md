@@ -6,6 +6,10 @@
 
 A modern TypeScript monorepo starter template with best practices for scalable projects.
 
+<!-- example:template-only -->
+Website: [ts-monorepo.prosdevlab.com](https://ts-monorepo.prosdevlab.com)
+
+<!-- /example:template-only -->
 ## Features
 
 - 📦 [PNPM](https://pnpm.io/) 12 for package management, and to pin the Node.js version
