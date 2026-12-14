@@ -35,9 +35,9 @@
     "@types/node": "26.6.5",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",
-    "knip": "6.51.0",
+    "knip": "6.55.0",
     "pkg-pr-new": "0.0.95",
-    "turbo": "2.11.13",
+    "turbo": "2.11.14",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
