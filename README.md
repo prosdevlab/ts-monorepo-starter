@@ -45,6 +45,7 @@ ts-monorepo-starter/
 ├── .changeset/          # Changesets configuration
 ├── .github/             # Workflows, Dependabot and zizmor config, issue forms, PR template
 ├── .husky/              # Git hooks
+├── docs/                # CI and release jobs, troubleshooting (AGENTS.md links them)
 ├── packages/            # All packages (the examples are listed below)
 ├── scripts/             # check-changesets.mjs: every changeset parses (CI runs it)
 ├── .editorconfig        # Editor defaults matching Biome's formatter
@@ -321,7 +322,15 @@ Copy the example closest to what you're building, then rename it:
 - `packages/cli` for a command people run
 <!-- /example:cli -->
 
-Keep `"type": "module"`, the `exports` map, `"files": ["dist"]` and the `check:package` script with its `publint` and `@arethetypeswrong/cli` devDependencies: `pnpm check:packages` fails without them. Run `pnpm install` to link it. If other packages import it from source, add a `vitest.config.ts` alias and a root `tsconfig.json` path.
+Every package keeps these, or `pnpm check:packages` fails or it publishes broken:
+
+- a `build` script that runs `pnpm run clean` (which deletes `dist`) and then `tsc -p tsconfig.json`. Scripts use `node -e` instead of `rm` or `chmod`, so they also run on Windows
+- `"engines": { "node": ">=24" }` for packages that run on Node, and `@types/node` 24.x if the package needs it
+- `"type": "module"` and an `exports` map whose `types` and `import` point into `dist/`
+- `"files": ["dist"]`: without it, `npm pack` follows `.gitignore` and ships no `dist/`
+- the `check:package` script (`publint --strict && attw --pack . --profile esm-only`), with `publint` and `@arethetypeswrong/cli` in its own `devDependencies`
+
+Run `pnpm install` to link it. If other packages import it from source, add a `vitest.config.ts` alias and a root `tsconfig.json` path.
 
 ### Package Interdependencies
 
@@ -444,7 +453,9 @@ Template releases are tagged at the repository level (`v1.0.0`, `v1.1.0`). A tem
 
 Package versions start at `0.1.0`; customize them after creating your project. Each release's notes list **Changes for existing projects**, including anything breaking.
 
-See [AGENTS.md](AGENTS.md) for detailed versioning strategy.
+<!-- example:template-only -->
+See [CONTRIBUTING.md](CONTRIBUTING.md#versioning-the-template) for the template's versioning in detail.
+<!-- /example:template-only -->
 
 ## License
 
