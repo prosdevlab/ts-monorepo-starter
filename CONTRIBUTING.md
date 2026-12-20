@@ -88,4 +88,38 @@ A line belongs to at most one example, so name one example per line. Never put m
 block instead) or in `package.json`, which is strict JSON. In `tsconfig*.json` and `turbo.json`, never make a marked
 block the last property of its object: put its comma inside the block, so removing it leaves no trailing comma.
 Run `node scripts/check-examples.mjs` to verify; CI runs it too.
+
+## Versioning the Template
+
+Versions apply to the template repository as a whole, not to its packages. A template is copied once; each project
+then lives on its own and nothing upgrades in place. So template versions mark milestones, not compatibility. Git tags
+use the format `vMAJOR.MINOR.PATCH` (e.g., `v1.0.0`, `v1.1.0`):
+
+- **MAJOR**: a new generation of the template, with a different shape
+  - Example: changing the package manager, the build system, or the repository layout
+- **MINOR**: a release of meaningful changes, including major tool upgrades and workflow changes
+  - Example: new example packages, new CI checks, TypeScript or Node major upgrades, a redesigned release workflow
+- **PATCH**: fixes and documentation
+  - Example: correcting CI configuration, updating the README
+
+Every release's notes include **Changes for existing projects**: what a project created from the previous version
+would change to match. Read that section before porting changes into a project; it is where breaking changes are
+called out.
+
+Pre-release tags mark experimental work: `v2.0.0-alpha.1` (early, unstable), `v2.0.0-beta.1` (feature complete,
+testing), `v2.0.0-rc.1` (release candidate).
+
+The example packages stay at `0.1.0`: nothing publishes until `NPM_PUBLISH` is set, and projects rename and version
+them once they start developing, following [Semantic Versioning](https://semver.org/).
+
+## Customizing a Copy by Hand
+
+create-ts-monorepo-starter does the first two steps. A copy made by hand needs all of them:
+
+1. Rename the root package, and the `@monorepo/*` scope in every `package.json` and import
+2. Update the LICENSE file with your information
+3. Customize README.md for your project. Turn on private vulnerability reporting (Settings → Advanced Security), and
+   set the reply time in `SECURITY.md`
+4. Decide which packages should be public and which private
+5. To publish, set up npm trusted publishing (README "Setting Up npm Publishing"); never add an npm token secret
 <!-- /example:template-only -->
