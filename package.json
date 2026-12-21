@@ -27,8 +27,8 @@
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@changesets/cli": "3.1.0",
+    "@biomejs/biome": "2.6.11",
+    "@changesets/cli": "3.2.0",
     "@changesets/parse": "1.1.0",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
@@ -36,10 +36,10 @@
     "@types/node": "26.6.5",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",
-    "knip": "6.55.0",
+    "knip": "6.56.2",
     "pkg-pr-new": "0.0.95",
-    "turbo": "2.11.14",
-    "typescript": "7.0.2",
+    "turbo": "2.11.17",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.15.0",
