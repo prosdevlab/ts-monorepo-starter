@@ -42,7 +42,7 @@
     "@rollup/plugin-terser": "1.1.0",
     "@size-limit/file": "14.3.0",
     "publint": "0.3.25",
-    "rollup": "4.70.2",
+    "rollup": "5.0.2",
     "size-limit": "14.3.0",
     "typescript": "7.0.2"
   }
